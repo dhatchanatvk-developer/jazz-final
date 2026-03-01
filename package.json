@@ -1,0 +1,14 @@
+{
+  "name": "jazz-perfume-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Perfume storefront with authentication, Razorpay checkout, and MongoDB order storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.1",
+    "mongodb": "^6.16.0"
+  }
+}

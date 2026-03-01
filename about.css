@@ -1,0 +1,119 @@
+:root {
+    --bg-1: #f4f8ff;
+    --bg-2: #eef4f1;
+    --surface: rgba(255, 255, 255, 0.85);
+    --ink-strong: #132235;
+    --ink-soft: #3f5268;
+    --line: rgba(25, 46, 72, 0.14);
+    --brand: #0e7490;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --shadow: 0 18px 45px rgba(9, 29, 47, 0.12);
+    --font-body: "Urbanist", sans-serif;
+    --font-display: "Playfair Display", serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--ink-strong);
+    background:
+        radial-gradient(circle at 12% 15%, rgba(14, 116, 144, 0.15), transparent 35%),
+        radial-gradient(circle at 86% 80%, rgba(233, 196, 106, 0.24), transparent 33%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    min-height: 100vh;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px clamp(16px, 3vw, 34px);
+    background: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    text-decoration: none;
+    color: var(--ink-strong);
+}
+
+nav {
+    display: flex;
+    gap: 14px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-weight: 700;
+}
+
+nav a.active,
+nav a:hover {
+    color: var(--brand);
+}
+
+.wrap {
+    width: min(980px, 92%);
+    margin: 24px auto 36px;
+    display: grid;
+    gap: 16px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: clamp(18px, 3vw, 28px);
+}
+
+.hero {
+    display: grid;
+    gap: 8px;
+}
+
+.eyebrow {
+    color: var(--brand);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 800;
+    font-size: 0.8rem;
+}
+
+h1,
+h2 {
+    font-family: var(--font-display);
+}
+
+h1 {
+    font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+p {
+    color: var(--ink-soft);
+    line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+    .topbar {
+        flex-direction: column;
+    }
+}

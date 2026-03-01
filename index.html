@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAZZ Perfumes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <header class="topbar">
+        <a class="brand" href="/">JAZZ</a>
+        <nav class="main-nav" aria-label="Primary">
+            <a href="/">Shop</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </nav>
+        <div class="actions">
+            <span id="authGreeting" class="auth-greeting">Guest</span>
+            <button id="authActionBtn" type="button" class="btn btn-ghost">Sign In</button>
+            <button id="logoutBtn" type="button" class="btn btn-outline hidden">Logout</button>
+            <span id="cartCounter" class="cart-pill">Cart 0</span>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero">
+            <p class="eyebrow">Heritage Perfumery</p>
+            <h1>Modern scents crafted for memorable presence.</h1>
+            <p class="hero-copy">Secure login, verified checkout, and premium fragrance notes in one fast storefront.</p>
+            <div class="hero-search">
+                <input id="productSearch" type="search" placeholder="Search by perfume name">
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <section class="panel products-panel">
+                <div class="panel-head">
+                    <h2>Perfume Collection</h2>
+                    <p id="catalogMessage" class="status-message"></p>
+                </div>
+                <div id="productGrid" class="product-grid"></div>
+            </section>
+
+            <aside class="panel checkout-panel">
+                <h2>Checkout</h2>
+                <ul id="cartItems" class="cart-items"></ul>
+                <p id="cartTotal" class="summary-line">Subtotal: Rs 0</p>
+
+                <div class="option-group">
+                    <p class="group-title">Customer Details</p>
+                    <div class="customer-grid">
+                        <input id="customerName" type="text" placeholder="Full name (required)">
+                        <input id="customerPhone" type="tel" placeholder="Phone">
+                        <input id="customerEmail" type="email" placeholder="Email">
+                        <input id="customerAddress" type="text" placeholder="Address line">
+                        <input id="customerCity" type="text" placeholder="City">
+                        <input id="customerState" type="text" placeholder="State">
+                        <input id="customerPostalCode" type="text" placeholder="Postal code">
+                        <input id="customerCountry" type="text" placeholder="Country">
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <p class="group-title">Payment Method</p>
+                    <div class="option-grid" id="paymentOptions">
+                        <button class="option-card" type="button" data-type="payment" data-value="Razorpay" id="razorpayOption">
+                            <span class="option-title">Razorpay</span>
+                            <span class="option-sub">UPI, cards, netbanking</span>
+                        </button>
+                        <button class="option-card" type="button" data-type="payment" data-value="Cash on Delivery">
+                            <span class="option-title">Cash on Delivery</span>
+                            <span class="option-sub">Pay when delivered</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <p class="group-title">Delivery Speed</p>
+                    <div class="option-grid" id="shippingOptions">
+                        <button class="option-card" type="button" data-type="shipping" data-value="Standard" data-charge="0">
+                            <span class="option-title">Standard</span>
+                            <span class="option-sub">Free</span>
+                        </button>
+                        <button class="option-card" type="button" data-type="shipping" data-value="Express" data-charge="99">
+                            <span class="option-title">Express</span>
+                            <span class="option-sub">+ Rs 99</span>
+                        </button>
+                        <button class="option-card" type="button" data-type="shipping" data-value="Same Day" data-charge="199">
+                            <span class="option-title">Same Day</span>
+                            <span class="option-sub">+ Rs 199</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="checkoutTotal" class="summary-line payable">Payable: Rs 0</p>
+                <div class="cta-row">
+                    <button id="buyNowBtn" type="button" class="btn btn-primary">Place Order</button>
+                    <button id="clearCartBtn" type="button" class="btn btn-outline">Clear Cart</button>
+                </div>
+                <p id="checkoutMessage" class="status-message"></p>
+            </aside>
+        </section>
+
+        <section id="billSection" class="panel bill-section">
+            <div class="bill-head">
+                <h3>Order Bill</h3>
+                <p id="billNumber">Order: -</p>
+            </div>
+            <div class="bill-meta">
+                <p id="billDate">Date: -</p>
+                <p id="billPayment">Payment: -</p>
+                <p id="billShipping">Shipping: -</p>
+                <p id="billCustomer">Customer: -</p>
+            </div>
+            <ul id="billItems" class="bill-items"></ul>
+            <div class="bill-total">
+                <p id="billSubtotal">Subtotal: Rs 0</p>
+                <p id="billShippingCharge">Shipping: Rs 0</p>
+                <p id="billGrandTotal">Grand Total: Rs 0</p>
+            </div>
+            <div class="cta-row">
+                <button id="printBillBtn" type="button" class="btn btn-outline">Print Bill</button>
+                <button id="newOrderBtn" type="button" class="btn btn-primary">Start New Order</button>
+            </div>
+        </section>
+
+        <section class="panel lookup-panel">
+            <h3>Order Customer Lookup</h3>
+            <div class="lookup-row">
+                <input id="orderLookupInput" type="text" placeholder="Enter order ID (e.g. JAZZ-XXXX)">
+                <button id="getCustomerBtn" type="button" class="btn btn-outline">Get Details</button>
+            </div>
+            <p id="customerLookupMessage" class="status-message"></p>
+            <div id="customerLookupResult"></div>
+        </section>
+    </main>
+
+    <div id="authModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <button id="closeAuthModal" type="button" class="modal-close" aria-label="Close">x</button>
+            <h3 id="authTitle">Sign In</h3>
+            <form id="authForm" class="auth-form">
+                <input id="authFullName" type="text" placeholder="Full name">
+                <input id="authEmail" type="email" placeholder="Email" required>
+                <input id="authPassword" type="password" placeholder="Password (min 8 chars)" required>
+                <button id="authSubmitBtn" type="submit" class="btn btn-primary">Continue</button>
+            </form>
+            <p id="authMessage" class="status-message"></p>
+            <button id="toggleAuthMode" type="button" class="btn btn-ghost">Need an account? Register</button>
+        </div>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>
